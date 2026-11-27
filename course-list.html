@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses - FCI Capital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+    <main class="container">
+      <h1 class="page-title">Available courses</h1>
+      <p class="page-sub">Search, filter and register. Seats update instantly.</p>
+      <div class="filters">
+        <input id="search" placeholder="Search by course name or code" oninput="showCourses()" />
+        <select id="dayFilter" onchange="showCourses()">
+          <option value="">All days</option>
+        </select>
+      </div>
+      <div class="course-grid" id="list"></div>
+    </main>
+    <div id="footer"></div>
+    <script src="common.js"></script>
+    <script src="course-list.js"></script>
+  </body>
+</html>

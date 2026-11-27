@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - FCAI Capital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+    <main class="container">
+      <h1 class="page-title">Admin dashboard</h1>
+      <p class="page-sub">Add, update and delete courses and control seat capacity.</p>
+      <section class="grid3">
+        <div class="card stat"><span>Courses</span><strong id="sCourses">0</strong></div>
+        <div class="card stat amber"><span>Students</span><strong id="sStudents">0</strong></div>
+        <div class="card stat navy"><span>Seats taken</span><strong id="sSeats">0</strong></div>
+      </section>
+      <section class="card" style="margin-bottom: 24px">
+        <h2 id="formTitle">Add a new course</h2>
+        <div class="form-grid">
+          <div><label for="code">Code</label><input id="code" placeholder="CS301" /></div>
+          <div><label for="name">Course name</label><input id="name" /></div>
+          <div><label for="doctor">Doctor</label><input id="doctor" /></div>
+          <div>
+            <label for="day">Day</label
+            ><select id="day"></select>
+          </div>
+          <div>
+            <label for="time">Time</label
+            ><select id="time"></select>
+          </div>
+          <div><label for="hall">Hall</label><input id="hall" /></div>
+          <div>
+            <label for="seats">Total seats</label><input id="seats" type="number" min="1" value="30" />
+          </div>
+          <div>
+            <label for="credits">Credits</label><input id="credits" type="number" min="1" max="6" value="3" />
+          </div>
+        </div>
+        <label for="desc">Description</label><input id="desc" />
+        <p class="error" id="error"></p>
+        <div class="actions">
+          <button class="btn" id="saveBtn" onclick="saveCourse()">Add course</button
+          ><button class="btn light" id="cancelBtn" onclick="resetForm()" hidden>Cancel</button>
+        </div>
+      </section>
+      <section class="card">
+        <h2 style="margin-bottom: 12px">All courses</h2>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course</th>
+                <th>Day and time</th>
+                <th>Seats</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div id="footer"></div>
+    <script src="common.js"></script>
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

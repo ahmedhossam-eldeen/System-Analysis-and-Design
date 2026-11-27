@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - FCAI Capital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+    <main class="login-page">
+      <section class="login-side">
+        <h1>Course Registration Portal</h1>
+        <p>Plan your term in a few clicks.</p>
+        <ul>
+          <li>Browse all available courses</li>
+          <li>Register or drop with live seat counts</li>
+          <li>See your weekly timetable</li>
+        </ul>
+      </section>
+      <section class="login-form">
+        <div class="card">
+          <h2>Welcome</h2>
+          <div class="switch">
+            <button id="tabLogin" class="on" onclick="showTab('login')">Log in</button
+            ><button id="tabSign" onclick="showTab('sign')">Create account</button>
+          </div>
+          <label for="role" id="roleLabel">Portal type</label>
+          <select id="role">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+          <label for="username">Username</label><input id="username" placeholder="e.g. ahmed" />
+          <label for="password">Password</label
+          ><input id="password" type="password" placeholder="Enter your password" />
+          <p class="error" id="error"></p>
+          <button class="btn" id="goBtn" style="width: 100%" onclick="submitForm()">Log in</button>
+          <div class="hint">Demo: student <b>ahmed / 1234</b> - admin <b>admin / admin</b></div>
+        </div>
+      </section>
+    </main>
+    <div id="footer"></div>
+    <script src="common.js"></script>
+    <script src="login.js"></script>
+  </body>
+</html>

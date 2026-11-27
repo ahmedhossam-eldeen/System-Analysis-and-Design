@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard - FCI Capital</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="navbar"></div>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <h1 id="hello">Welcome</h1>
+          <p>Here is a quick look at your term.</p>
+        </div>
+        <div class="ring" id="ring"><div id="ringText">0</div></div>
+      </section>
+      <section class="grid3">
+        <div class="card stat"><span>Registered courses</span><strong id="count">0</strong></div>
+        <div class="card stat amber"><span>Credit hours (max 18)</span><strong id="credits">0</strong></div>
+        <div class="card stat navy"><span>Courses with free seats</span><strong id="open">0</strong></div>
+      </section>
+      <section class="card">
+        <div class="panel-top">
+          <h2>My registered courses</h2>
+          <a class="btn amber" href="course-list.html">+ Register more</a>
+        </div>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Course</th>
+                <th>Doctor</th>
+                <th>Day and time</th>
+                <th>Hall</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="myBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <div id="footer"></div>
+    <script src="common.js"></script>
+    <script src="student-dashboard.js"></script>
+  </body>
+</html>
