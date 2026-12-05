@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Registration</title>
+  <link rel="icon" href="images/logo.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= LOGIN / CREATE ACCOUNT ================= -->
+  <div id="authScreen">
+
+    <div class="auth-art">
+      <div class="brand"><img src="logo.svg" alt="">Course Registration</div>
+
+      <div class="auth-text">
+        <h1>Plan your semester in one place.</h1>
+        <p>Browse courses, avoid time conflicts, and see your whole week before you confirm.</p>
+      </div>
+
+      <img class="auth-image" src="main.svg" alt="Example weekly timetable">
+    </div>
+
+    <div class="auth-form">
+
+      <form id="loginForm" onsubmit="onLogin(); return false;" novalidate>
+        <h2>Welcome back</h2>
+        <p class="muted">Log in to register for your courses.</p>
+
+        <label for="loginEmail">Email</label><input id="loginEmail" type="email" autocomplete="username">
+
+        <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password">
+
+        <button class="btn-primary wide" type="submit">Log in</button>
+
+        <p class="muted small-text">Try a demo account:</p>
+        <div class="chips">
+          <button type="button" class="chip" onclick="fillLogin('ahmed@uni.com', '1234')">Ahmed (student)</button>
+          <button type="button" class="chip" onclick="fillLogin('sara@uni.com', '1234')">Sara (student)</button>
+          <button type="button" class="chip" onclick="fillLogin('admin@uni.com', 'admin')">Admin</button>
+        </div>
+
+        <p class="switch">New student? <button type="button" class="link" onclick="showSignup()">Create an account</button></p>
+      </form>
+
+      <form id="signupForm" class="hidden" onsubmit="createAccount(); return false;" novalidate>
+        <h2>Create your account</h2>
+        <p class="muted">It takes less than a minute.</p>
+
+        <label for="newName">Full name</label><input id="newName" autocomplete="name">
+
+        <label for="newEmail">Email</label><input id="newEmail" type="email" autocomplete="email">
+
+        <label for="newPassword">Password (at least 4 characters)</label><input id="newPassword" type="password" autocomplete="new-password">
+
+        <button class="btn-primary wide" type="submit">Create account</button>
+
+        <p class="switch">Already have an account? <button type="button" class="link" onclick="showLogin()">Log in</button></p>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ================= APP ================= -->
+  <div id="appShell" class="hidden">
+
+    <aside id="sidebar">
+      <div class="brand"><img src="logo.svg" alt="">Course Registration</div>
+
+      <nav>
+        <button class="student-only" data-view="coursesView" onclick="openView('coursesView')">Browse courses</button>
+        <button class="student-only" data-view="scheduleView" onclick="openView('scheduleView')">My schedule</button>
+        <button class="student-only" data-view="profileView" onclick="openView('profileView')">Profile</button>
+        <button class="student-only" data-view="passwordView" onclick="openView('passwordView')">Password</button>
+
+        <button class="admin-only" data-view="adminCoursesView" onclick="openView('adminCoursesView')">Courses</button>
+        <button class="admin-only" data-view="recordsView" onclick="openView('recordsView')">Student records</button>
+
+        <button data-view="notificationsView" onclick="openView('notificationsView')">Notifications <span id="notifCount" class="count hidden"></span></button>
+      </nav>
+
+      <div class="user">
+        <div>
+          <strong id="userName"></strong>
+          <span id="userRole"></span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Log out</button>
+      </div>
+    </aside>
+
+    <main>
+      <h1 id="pageTitle"></h1>
+
+      <!-- Student: browse + register -->
+      <section id="coursesView" class="view hidden" data-title="Browse courses">
+        <div class="panel credits">
+          <div><strong id="creditsText"></strong> credit hours registered</div>
+          <div class="bar wide-bar"><div id="creditsBar"></div></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="search" placeholder="Search by course code or name" oninput="showCourses()">
+          <select id="dayFilter" onchange="showCourses()">
+            <option value="">Any day</option><option>Sat</option><option>Sun</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option></select>
+        </div>
+
+        <div class="panel table-scroll" id="coursesTable"></div>
+      </section>
+
+      <!-- Student: schedule -->
+      <section id="scheduleView" class="view hidden" data-title="My schedule">
+        <div class="schedule-layout">
+
+          <div class="panel table-scroll" id="weekly"></div>
+
+          <div class="side">
+            <div class="panel">
+              <h2>Registered courses</h2>
+              <div id="myCourses"></div>
+              <p id="creditsLine" class="muted"></p>
+            </div>
+
+            <div class="panel">
+              <h2>Waitlist</h2>
+              <div id="waitlistBox"></div>
+            </div>
+
+            <button class="btn-primary wide" onclick="confirmSchedule()">Confirm schedule</button>
+            <button class="btn-secondary wide" onclick="window.print()">Export as PDF</button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Student: profile -->
+      <section id="profileView" class="view hidden" data-title="Profile">
+        <form class="panel form-panel" onsubmit="saveProfile(); return false;" novalidate>
+          <label for="pEmail">Email</label><input id="pEmail" disabled>
+
+          <label for="pName">Full name</label><input id="pName">
+
+          <label for="pPhone">Phone</label><input id="pPhone">
+
+          <label for="pLevel">Academic level</label>
+          <select id="pLevel">
+            <option>1</option><option>2</option><option>3</option><option>4</option></select>
+
+          <button class="btn-primary" type="submit">Save changes</button>
+        </form>
+      </section>
+
+      <!-- Student: password -->
+      <section id="passwordView" class="view hidden" data-title="Password">
+        <form class="panel form-panel" onsubmit="resetPassword(); return false;" novalidate>
+          <label for="oldPassword">Current password</label><input id="oldPassword" type="password">
+
+          <label for="changePassword">New password</label><input id="changePassword" type="password">
+
+          <button class="btn-primary" type="submit">Change password</button>
+        </form>
+      </section>
+
+      <!-- Admin: courses list -->
+      <section id="adminCoursesView" class="view hidden" data-title="Courses">
+        <div class="toolbar between">
+          <span id="adminSummary" class="muted"></span>
+          <button class="btn-primary" onclick="openCourseForm('')">Add course</button>
+        </div>
+        <div class="panel table-scroll" id="adminCourses"></div>
+      </section>
+
+      <!-- Admin: add / edit course -->
+      <section id="courseFormView" class="view hidden" data-title="Course details">
+        <form class="panel form-panel" onsubmit="saveCourse(); return false;" novalidate>
+          <h2 id="formTitle"></h2>
+
+          <div class="form-grid">
+            <div><label for="cCode">Code</label><input id="cCode" placeholder="CS102"></div>
+            <div><label for="cName">Name</label><input id="cName"></div>
+            <div><label for="cHours">Credit hours</label><input id="cHours" type="number" min="1" max="6"></div>
+            <div>
+              <label for="cDay">Day</label>
+              <select id="cDay">
+                <option>Sat</option><option>Sun</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option></select>
+            </div>
+            <div><label for="cStart">Starts (08:00 or later)</label><input id="cStart" type="time" min="08:00" max="20:00"></div>
+            <div><label for="cEnd">Ends (20:00 or earlier)</label><input id="cEnd" type="time" min="08:00" max="20:00"></div>
+            <div><label for="cCapacity">Capacity</label><input id="cCapacity" type="number" min="1"></div>
+            <div><label for="cPrereq">Prerequisite code (optional)</label><input id="cPrereq"></div>
+          </div>
+
+          <button class="btn-primary" type="submit">Save course</button>
+          <button class="btn-secondary" type="button" onclick="openView('adminCoursesView')">Cancel</button>
+        </form>
+      </section>
+
+      <!-- Admin: student records -->
+      <section id="recordsView" class="view hidden" data-title="Student records">
+        <div class="panel table-scroll" id="records"></div>
+      </section>
+
+      <!-- Both: notifications -->
+      <section id="notificationsView" class="view hidden" data-title="Notifications">
+        <div class="panel">
+          <ul id="notifications"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
